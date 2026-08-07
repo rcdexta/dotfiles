@@ -15,6 +15,11 @@ path=(
     $path
 )
 
+# Homebrew keeps versioned PostgreSQL keg-only; expose its client tools.
+if [ -n "${HOMEBREW_PREFIX:-}" ] && [ -d "$HOMEBREW_PREFIX/opt/postgresql@16/bin" ]; then
+    path=("$HOMEBREW_PREFIX/opt/postgresql@16/bin" $path)
+fi
+
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 
 # Local machine configuration belongs here. Never put secrets in this repo.

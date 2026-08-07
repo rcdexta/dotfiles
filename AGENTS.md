@@ -249,6 +249,7 @@ The tracked `.zshenv`:
 
 - Loads Apple silicon or Intel Homebrew.
 - Adds common user tool locations to `PATH` without duplicating entries.
+- Exposes the keg-only PostgreSQL 16 client commands when the work profile is installed.
 - Defines the compatibility NVM directory.
 - Sources only the untracked non-secret environment extension.
 
