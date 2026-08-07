@@ -22,7 +22,6 @@ else
     command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - zsh --no-rehash)"
 fi
 
-command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

@@ -17,7 +17,6 @@ brew "tmux"
 brew "watch"
 brew "wget"
 brew "yq"
-brew "zoxide"
 
 # Data and document utilities
 brew "duckdb"
@@ -35,7 +34,6 @@ cask "1password-cli"
 cask "ghostty"
 cask "google-chrome"
 cask "rectangle"
-cask "signal"
 cask "tailscale-app"
 cask "zed"
 

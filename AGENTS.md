@@ -146,7 +146,6 @@ Shell and source control:
 - watch
 - wget
 - yq
-- zoxide
 
 Data and document tooling:
 
@@ -166,7 +165,6 @@ Applications and fonts:
 - Ghostty
 - Google Chrome
 - Rectangle
-- Signal
 - Tailscale
 - Zed
 - JetBrains Mono Nerd Font
@@ -240,7 +238,7 @@ The tracked `.zshrc`:
 - Loads the custom `edvardm` Oh My Zsh theme.
 - Activates Mise when present.
 - Falls back to the existing NVM and pyenv setup during migration.
-- Initializes zoxide and fzf.
+- Initializes fzf.
 - Loads generated completion files before Oh My Zsh initializes completion.
 - Provides guarded DeepSeek and Anthropic provider switching. The DeepSeek Pro selector intentionally uses the official Claude Code `[1m]` suffix for its 1M context window.
 - Preserves RC's agent aliases and Summation Kubernetes shortcuts.
