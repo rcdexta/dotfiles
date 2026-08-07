@@ -1,0 +1,33 @@
+# Summation engineering profile.
+
+if Hardware::CPU.arm? && MacOS.version >= :sequoia
+  tap "wouterdebie/tap"
+end
+
+# Cloud, containers, and infrastructure
+brew "awscli"
+brew "bazelisk"
+brew "buildozer"
+brew "cloudflared"
+brew "docker-compose"
+cask "wouterdebie/tap/davit" if Hardware::CPU.arm? && MacOS.version >= :sequoia
+brew "go"
+brew "graphviz"
+brew "grpcurl"
+brew "helm"
+brew "k9s"
+brew "kind"
+brew "kubernetes-cli"
+brew "mosh"
+brew "tfenv"
+
+# Databases and services
+brew "libpq"
+brew "postgresql@16"
+
+# Work applications
+cask "docker-desktop"
+cask "gcloud-cli"
+cask "linear"
+cask "notion"
+cask "slack"

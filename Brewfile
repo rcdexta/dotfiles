@@ -1,40 +1,43 @@
-# Taps
-tap "homebrew/bundle"
+# Durable baseline for every Mac.
 
-# CLI tools
-brew "autojump"
+# Shell and source control
+brew "bat"
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "gh"
 brew "git"
-brew "gh"               # GitHub CLI
-brew "signal-cli"       # Signal messenger CLI for MCP integration
+brew "gitleaks"
+brew "jq"
+brew "lazygit"
+brew "mise"
+brew "ripgrep"
+brew "shellcheck"
+brew "tmux"
+brew "watch"
+brew "wget"
+brew "yq"
+brew "zoxide"
 
-# Modern CLI (better defaults)
-brew "starship"         # Beautiful prompt
-brew "zoxide"           # Smarter cd (z command)
-brew "fzf"              # Fuzzy finder (Ctrl+R)
-brew "eza"              # Better ls with icons
-brew "bat"              # Better cat with syntax highlighting
-brew "ripgrep"          # Faster grep (rg)
+# Data and document utilities
+brew "duckdb"
+brew "pandoc"
+brew "poppler"
+brew "ruff"
+brew "uv"
 
-# Python
-brew "python"
-brew "uv"           # Fast Python package manager
-brew "ruff"         # Python linter & formatter
+# Personal automation
+brew "signal-cli"
 
-# Node.js / TypeScript
-brew "node"
-brew "pnpm"         # Fast package manager
-brew "typescript"
-
-# Applications (casks)
+# Applications
+cask "1password"
+cask "1password-cli"
+cask "ghostty"
 cask "google-chrome"
 cask "rectangle"
-cask "ghostty"          # GPU-accelerated terminal (replaces iTerm2)
-cask "zed"
 cask "signal"
+cask "tailscale-app"
+cask "zed"
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
-
-# Optional: uncomment if you want these
-# cask "docker"
-# cask "slack"

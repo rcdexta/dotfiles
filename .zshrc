@@ -1,172 +1,79 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
+export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
+ZSH_THEME="edvardm"
 
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+zstyle ':omz:update' mode reminder
+zstyle ':omz:update' frequency 14
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-#ZSH_THEME=maran
-ZSH_THEME=edvardm
+# Completion files installed by tools
+fpath=(
+    "$HOME/.zfunc"
+    "$HOME/.grok/completions/zsh"
+    $fpath
+)
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+plugins=(git aliases branch)
+source "$ZSH/oh-my-zsh.sh"
 
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(git aliases branch autojump)
-
-source $ZSH/oh-my-zsh.sh
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-alias ls="ls --color=auto"
-
-# ============================================
-# Runtime Initialization (interactive shells only)
-# Note: Environment variables are in ~/.zshenv
-# ============================================
-
-# NVM initialization (interactive only)
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# Pyenv initialization (interactive only)
-eval "$(pyenv init - zsh --no-rehash)"
-
-# Optimized completion initialization
-fpath+=~/.zfunc
-autoload -Uz compinit
-if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
+# Tool activation
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
 else
-  compinit -C
+    [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+    command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - zsh --no-rehash)"
 fi
 
-# ============================================
-# Claude Code Configuration
-# ============================================
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 
-# Switch Claude Code to use DeepSeek v3.2
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# Claude Code provider switching. The token must already be supplied by a
+# secret-aware shell, such as one started with 1Password CLI.
 use-deepseek() {
-  export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
-  export ANTHROPIC_AUTH_TOKEN="$DEEPSEEK_API_KEY"
-  export API_TIMEOUT_MS=600000
-  export ANTHROPIC_MODEL="deepseek-chat"
-  export ANTHROPIC_SMALL_FAST_MODEL="deepseek-chat"
-  export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
-  echo "Switched to DeepSeek v3.2"
-  echo "Run 'claude' to start a new session"
+    if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+        echo "DEEPSEEK_API_KEY is not loaded"
+        return 1
+    fi
+
+    export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+    export ANTHROPIC_AUTH_TOKEN="$DEEPSEEK_API_KEY"
+    export API_TIMEOUT_MS=600000
+    # DeepSeek's Claude Code integration uses this suffix for Pro's 1M context.
+    export ANTHROPIC_MODEL="deepseek-v4-pro[1m]"
+    export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek-v4-pro[1m]"
+    export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4-pro[1m]"
+    export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-v4-flash"
+    export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4-flash"
+    export CLAUDE_CODE_EFFORT_LEVEL="max"
+    echo "Switched Claude Code to DeepSeek v4"
 }
 
-# Switch back to Anthropic Claude
 use-claude() {
-  unset ANTHROPIC_BASE_URL
-  unset ANTHROPIC_AUTH_TOKEN
-  unset API_TIMEOUT_MS
-  unset ANTHROPIC_MODEL
-  unset ANTHROPIC_SMALL_FAST_MODEL
-  unset CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
-  echo "Switched to Anthropic Claude"
-  echo "Run 'claude' to start a new session"
+    unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN API_TIMEOUT_MS
+    unset ANTHROPIC_MODEL ANTHROPIC_DEFAULT_OPUS_MODEL
+    unset ANTHROPIC_DEFAULT_SONNET_MODEL ANTHROPIC_DEFAULT_HAIKU_MODEL
+    unset CLAUDE_CODE_SUBAGENT_MODEL CLAUDE_CODE_EFFORT_LEVEL
+    echo "Switched Claude Code to Anthropic"
 }
 
-# Alias for quick access
 alias deepseek='use-deepseek && claude'
+alias ccc='claude --dangerously-skip-permissions'
+alias cod='codex --dangerously-bypass-approvals-and-sandbox'
 
-# ============================================
-# Additional Aliases
-# ============================================
-alias ccc="claude --dangerously-skip-permissions"
+# Everyday navigation and source-control helpers
+alias ll='eza --long --group-directories-first --git'
+alias la='eza --long --all --group-directories-first --git'
+alias tree='eza --tree'
 
-# ============================================
-# Additional Completions
-# ============================================
-fpath+=~/.zfunc; autoload -Uz compinit; compinit
+# Summation cluster shortcuts
+alias fspods='watch kubectl get pods -n smn-agent-vm-fanatics --context sandbox-eks-v2'
+alias fppods='watch kubectl get pods -n smn-agent-vm-fanatics --context production-eks-v2'
+alias sspods='watch kubectl get pods -n smn-agent-vm-shared --context sandbox-eks-v2'
+alias sppods='watch kubectl get pods -n smn-agent-vm-shared --context production-eks-v2'
 
-# bun completions
-[ -s "/Users/rc/.bun/_bun" ] && source "/Users/rc/.bun/_bun"
+# Optional tool paths
+[ -d /Applications/SnowflakeCLI.app/Contents/MacOS ] && path=(/Applications/SnowflakeCLI.app/Contents/MacOS $path)
+[ -d "$HOME/.omnara/bin" ] && path=("$HOME/.omnara/bin" $path)
 
-# Added by microsandbox installer
-export PATH="$HOME/.local/bin:$PATH"
-export DYLD_LIBRARY_PATH="$HOME/.local/lib:$DYLD_LIBRARY_PATH"
+# Untracked aliases and experiments can extend the shell without creating drift.
+[ -r "$HOME/.config/dotfiles/shell.local.zsh" ] && source "$HOME/.config/dotfiles/shell.local.zsh"
