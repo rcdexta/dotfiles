@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────
-# Ghostty Configuration
+# Ghostty fallback configuration
 # Location: ~/.config/ghostty/config
 # Reload: Cmd+Shift+,
 # ──────────────────────────────────────────────
@@ -15,7 +15,7 @@ bold-is-bright = true
 # line spacing (~1.03 vertical spacing from iTerm)
 adjust-cell-height = 2
 
-# ── Colors (from iTerm profile) ─────────────
+# ── Colors (mirrors the primary iTerm2 profile) ──
 background = #252629
 foreground = #dbd3ca
 cursor-color = #c76363

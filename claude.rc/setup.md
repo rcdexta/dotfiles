@@ -15,10 +15,10 @@ The repository now has one command surface and four ownership boundaries:
               ▼                 ▼                   ▼
        Homebrew state      repo symlinks       human gates
        core + work         tracked config      auth + choices
-                                │
-                                ▼
-                     local extension files
-                       never committed
+                                │                   │
+                                ▼                   ▼
+                     local extension files    iTerm + macOS prefs
+                       never committed          explicit apply
 ```
 
 ## Agent flow
@@ -27,8 +27,9 @@ The repository now has one command surface and four ownership boundaries:
 2. Inspect unmanaged destination files before replacing them. The apply step moves them into a timestamped folder under `~/.dotfiles-backups/`.
 3. Run `./setup.sh apply all`. It is safe to rerun and skips already-correct links and packages.
 4. Run `./setup.sh doctor all`. A setup is not complete while it reports failures.
-5. Run `./setup.sh learn` and complete the guided onboarding.
-6. Offer the macOS preferences separately with `./macos/defaults.sh plan`.
+5. Run `./setup.sh iterm plan`. Quit iTerm2 and apply it from Ghostty when RC approves, then run the iTerm check.
+6. Run `./setup.sh learn` and complete the guided onboarding.
+7. Offer the macOS preferences separately with `./macos/defaults.sh plan`.
 
 ## Human checkpoints
 
@@ -39,6 +40,7 @@ These should not be automated because they require credentials, device trust, or
 - Move SSH keys into the 1Password SSH agent, then verify GitHub access.
 - Authenticate `gh`, AWS SSO, Google Cloud, Tailscale, Slack, Notion, and Linear as needed.
 - Restore browser profiles and application licenses.
+- Apply the global iTerm2 preferences from Ghostty while iTerm2 is closed.
 - Decide whether to apply the coding-friendly macOS preferences.
 
 ## Secrets migration

@@ -31,7 +31,7 @@ Davit is the preferred native UI for Apple's container platform and now lives co
 
 ### 5. Capture app-level workflows selectively
 
-Good next candidates are Ghostty keybindings, Zed tasks, Raycast exports, global Git ignore rules, and a small tmux config. Avoid wholesale application-state backup tools until a setting has proven worth reproducing. Browser sessions, caches, and generated agent state are mostly liabilities in git.
+Good next candidates are assigning iTerm2's global hotkey after retiring Ghostty's conflicting shortcut, Zed tasks, Raycast exports, and a small tmux config if native control mode proves insufficient. Avoid wholesale application-state backup tools until a setting has proven worth reproducing. Browser sessions, caches, and generated agent state are mostly liabilities in git.
 
 ### 6. Add App Store receipts only where restoration matters
 

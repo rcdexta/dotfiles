@@ -12,6 +12,8 @@ A successful full setup provides:
 - A Summation work profile for cloud, Bazel, Kubernetes, databases, collaboration, and container workflows.
 - Exact symlinks from home-directory configuration to this repository.
 - Project runtime management through `mise` rather than machine-global language pins.
+- iTerm2 as the preferred daily terminal with a tracked profile and explicit global-preference gate.
+- Ghostty as the lightweight fallback and safe terminal for iTerm2 preference changes.
 - Davit as the preferred native UI for everyday Apple containers.
 - Docker Desktop as a compatibility fallback for Docker socket and API consumers.
 - 1Password as the owner of secrets and SSH keys.
@@ -63,9 +65,10 @@ When RC says “set up this Mac”:
 4. Ask only when a conflict looks intentional, contains configuration that should be merged, or requires a new preference decision.
 5. Run `./setup.sh apply all`.
 6. Run `./setup.sh doctor all` and resolve safe failures.
-7. Run `./setup.sh learn` to open and complete the guided onboarding.
-8. Present the remaining human checkpoints from this file.
-9. Offer the macOS preference plan separately with `./macos/defaults.sh plan`. Apply it only after RC agrees.
+7. Run `./setup.sh iterm plan`. Quit iTerm2 and apply the preferences from Ghostty only after RC agrees, then run `./setup.sh iterm check`.
+8. Run `./setup.sh learn` to open and complete the guided onboarding.
+9. Present the remaining human checkpoints from this file.
+10. Offer the macOS preference plan separately with `./macos/defaults.sh plan`. Apply it only after RC agrees.
 
 If Xcode Command Line Tools are absent, setup opens Apple's installer and exits. Wait for RC to finish the system dialog, then rerun apply.
 
@@ -84,6 +87,9 @@ The default command is `plan`. The default profile is `all`.
 | `./setup.sh doctor core` | None beyond normal authentication checks | Verify the personal baseline |
 | `./setup.sh doctor work` | None beyond normal authentication checks | Verify core plus work tooling, including Davit when supported |
 | `./setup.sh doctor all` | None beyond normal authentication checks | Verify the complete workstation |
+| `./setup.sh iterm plan` | None | Preview global iTerm2 preferences |
+| `./setup.sh iterm apply` | Yes | Make the tracked profile the default and apply curated global preferences while iTerm2 is closed |
+| `./setup.sh iterm check` | None | Verify the dynamic profile and global iTerm2 preferences |
 | `./macos/defaults.sh plan` | None | Preview coding-friendly Mac preferences |
 | `./macos/defaults.sh doctor` | None | Compare current preferences to the optional desired values |
 | `./setup.sh macos` | Yes | Apply the optional Mac preferences |
@@ -91,7 +97,7 @@ The default command is `plan`. The default profile is `all`.
 
 ### Plan contract
 
-Plan prints the selected Brewfiles, every managed link, the backup destination, the macOS preference command, and the onboarding command. It must remain read-only.
+Plan prints the selected Brewfiles, every managed link, the backup destination, the iTerm2 and macOS preference commands, and the onboarding command. It must remain read-only.
 
 ### Apply contract
 
@@ -114,7 +120,7 @@ Doctor reports pass, warning, or failure for:
 - macOS and Xcode Command Line Tools.
 - Homebrew and every selected Brewfile.
 - Every managed symlink.
-- 1Password, Ghostty, Zed, and Davit on supported work-profile hosts.
+- 1Password, iTerm2, Ghostty, Zed, and Davit on supported work-profile hosts.
 - The `op`, `gh`, and `mise` commands.
 - GitHub CLI authentication.
 - Likely plaintext credential assignments in shell startup, local extension, and secret-reference files without printing values.
@@ -134,6 +140,7 @@ Shell and source control:
 - eza
 - fd
 - fzf
+- fzf-tab
 - GitHub CLI
 - Git
 - Gitleaks
@@ -146,6 +153,8 @@ Shell and source control:
 - watch
 - wget
 - yq
+- zsh-autosuggestions
+- zsh-syntax-highlighting
 
 Data and document tooling:
 
@@ -162,7 +171,8 @@ Personal automation:
 Applications and fonts:
 
 - 1Password and 1Password CLI
-- Ghostty
+- iTerm2 as the primary terminal
+- Ghostty as the fallback terminal
 - Google Chrome
 - Rectangle
 - Tailscale
@@ -229,6 +239,23 @@ Davit is not a Docker daemon. It does not provide Docker socket or Docker API co
 
 Do not remove Docker Desktop until every relevant Summation workflow has been audited. OCI image compatibility does not imply Docker API compatibility.
 
+## iTerm2 terminal model
+
+iTerm2 is the preferred daily terminal. `config/iterm2/rc.json` is a non-rewritable Dynamic Profile, so iTerm2 live-loads tracked changes but Settings UI edits do not silently rewrite the repository. It owns:
+
+- RC's warm charcoal palette, JetBrains Mono Nerd Font, cursor, spacing, and active-pane focus cue.
+- Bounded scrollback, close protection for live jobs, and a short undo window.
+- Automatic shell integration for marks, command metadata, working-directory tracking, and alerts.
+- Zed semantic history, so command-clicking a file path opens the file and line.
+- A native left Option key and a shell Meta right Option key.
+- Narrow terminal security defaults without disabling interactive application behavior.
+
+Global iTerm2 preferences live in `config/iterm2/defaults.sh`. They are not part of normal apply because iTerm2 may overwrite its preference domain while running. Preview them with `./setup.sh iterm plan`, quit iTerm2, apply from Ghostty, then run the check. Do not add a full exported iTerm plist; it contains window frames and machine state.
+
+Ghostty mirrors the palette and remains the fallback. Do not enable iTerm2's global hotkey while Ghostty owns Control Grave.
+
+See `claude.rc/iterm2.md` for the daily keyboard vocabulary, tmux workflow, safety choices, and customization loop.
+
 ## Runtime and shell model
 
 Homebrew owns durable machine tools. Mise owns project runtime versions and project tasks. Prefer a `mise.toml` in active repositories for Node, Python, Go, Terraform, and repeatable commands.
@@ -239,6 +266,10 @@ The tracked `.zshrc`:
 - Activates Mise when present.
 - Falls back to the existing NVM and pyenv setup during migration.
 - Initializes fzf.
+- Keeps 200,000 deduplicated history entries shared across sessions.
+- Uses Emacs shell editing with case-insensitive selectable completion.
+- Adds fuzzy completion, inline history and completion suggestions, and command syntax highlighting when their Homebrew packages are present.
+- Provides `mux [name]` for persistent native iTerm2 windows and panes through tmux control mode.
 - Loads generated completion files before Oh My Zsh initializes completion.
 - Provides guarded DeepSeek and Anthropic provider switching. The DeepSeek Pro selector intentionally uses the official Claude Code `[1m]` suffix for its 1M context window.
 - Preserves RC's agent aliases and Summation Kubernetes shortcuts.
@@ -286,6 +317,7 @@ Setup owns these exact mappings:
 | `.gitconfig` | `~/.gitconfig` | Git defaults and aliases |
 | `config/git/ignore` | `~/.config/git/ignore` | Global ignores for local agent and environment files |
 | `config/zed/settings.json` | `~/.config/zed/settings.json` | Zed appearance and editor defaults |
+| `config/iterm2/rc.json` | `~/Library/Application Support/iTerm2/DynamicProfiles/rc.json` | Primary terminal appearance, behavior, integration, and safety |
 | `config/ghostty/config` | `~/.config/ghostty/config` | Ghostty appearance, behavior, quick terminal, splits, and security |
 | `oh-my-zsh/themes/edvardm.zsh-theme` | `~/.oh-my-zsh/themes/edvardm.zsh-theme` | Custom prompt theme |
 
@@ -334,7 +366,7 @@ It contains six lessons:
 
 The module provides:
 
-- Dark and light themes based on the tracked Ghostty palette.
+- Dark and light themes based on the shared iTerm2 and Ghostty palette.
 - Responsive desktop and mobile layouts.
 - Keyboard navigation.
 - Browser-local lesson and checklist progress.
@@ -405,6 +437,14 @@ Do not run destructive package cleanup or delete backup directories automaticall
 4. Keep optional rationale in collapsed appendices.
 5. Recheck JavaScript syntax and browser behavior at desktop and mobile widths.
 
+### Change iTerm2 behavior
+
+1. Experiment in a disposable iTerm profile and export it to discover legal preference keys.
+2. Copy only intentional profile fields into `config/iterm2/rc.json`.
+3. Keep global application choices in `config/iterm2/defaults.sh` and preserve the closed-app gate.
+4. Update `claude.rc/iterm2.md` when the operating model changes.
+5. Validate the JSON profile, shell syntax, plan, and check paths without applying preferences to RC's live domain.
+
 ## Verification before handoff
 
 Run the checks relevant to the changed scope:
@@ -412,8 +452,10 @@ Run the checks relevant to the changed scope:
 ```bash
 bash -n setup.sh
 bash -n macos/defaults.sh
+bash -n config/iterm2/defaults.sh
 zsh -n .zshenv
 zsh -n .zshrc
+plutil -convert xml1 -o /dev/null config/iterm2/rc.json
 sed -n '/<script>/,/<\/script>/p' claude.rc/onboarding.html | sed '1d;$d' | node --check
 HOMEBREW_NO_AUTO_UPDATE=1 brew bundle list --file=Brewfile
 HOMEBREW_NO_AUTO_UPDATE=1 brew bundle list --file=Brewfile.work
@@ -465,6 +507,7 @@ The following choices are deliberate:
 - Raycast remains a future keyboard-first command surface because it overlaps with Rectangle and needs an explicit product choice.
 - Mac App Store restoration through `mas` should include only paid or essential applications with confirmed identifiers.
 - Docker Desktop remains installed until Docker API dependencies are proven absent.
+- Ghostty remains installed until iTerm2 has proven reliable across daily and recovery workflows.
 - NVM, pyenv, and tfenv compatibility remains during the Mise migration and should be removed only after active projects carry their own runtime contracts.
 
 The next highest-value work is completing the 1Password migration, adding `mise.toml` to active projects, capturing proven app-level workflows selectively, and auditing which Summation container workflows can move fully to Davit.
