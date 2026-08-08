@@ -1,21 +1,45 @@
-[alias]
-	ci = commit
-	co = checkout
-	br = branch
-	st = status
-	df = diff
-	dc = diff --cached
-	lg = log --oneline --graph --decorate
-	aa = add --all
-	cm = commit -m
-	ca = commit --amend
-	cp = cherry-pick
-	pl = pull
-	ps = push
-	rb = rebase
-	rs = reset
-	sh = stash
-	sp = stash pop
 [user]
 	name = RC
 	email = rc.chandru@gmail.com
+[github]
+	user = rcdexta
+[init]
+	defaultBranch = main
+[core]
+	excludesfile = ~/.config/git/ignore
+[fetch]
+	prune = true
+[push]
+	autoSetupRemote = true
+[diff]
+	algorithm = histogram
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+	autoupdate = true
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[alias]
+	a = add
+	aa = add --all
+	br = branch
+	ci = commit
+	co = checkout
+	cob = checkout -b
+	cm = commit -m
+	df = diff
+	dc = diff --cached
+	fp = fetch --prune --all
+	l = log --oneline --decorate --graph
+	lall = log --oneline --decorate --graph --all
+	ls = log --oneline --decorate --graph --stat
+	lt = log --graph --decorate --pretty=format:'%C(yellow)%h%Creset%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)%an%Creset'
+	p = push
+	st = status
+	sw = switch
+	swc = switch -c

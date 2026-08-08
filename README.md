@@ -1,91 +1,86 @@
-# Dotfiles
+# do-my-mac
 
-Personal macOS development environment setup.
+An agent-first, reproducible setup for RC's Macs.
 
-## Quick Start
+The goal is simple: clone this repository, point a coding agent at it, and say “set up this Mac.” The agent can inspect a non-mutating plan, apply the desired state, verify it, and hand off the few steps that require a human.
 
-On a fresh Mac:
+## Fresh Mac
+
+Install Apple's Command Line Tools, clone the repo, then open it with your agent:
 
 ```bash
-# Install Xcode CLI tools (includes git)
 xcode-select --install
-
-# Clone this repo
 git clone https://github.com/rcdexta/dotfiles.git ~/dotfiles
-
-# Run Claude Code and say "set up this Mac"
-claude
+cd ~/dotfiles
 ```
 
-Or run the setup script directly:
+Say:
+
+> Set up this Mac using the repository instructions.
+
+The direct command flow is:
+
 ```bash
-~/dotfiles/setup.sh
+./setup.sh plan all
+./setup.sh apply all
+./setup.sh doctor all
+./setup.sh learn
 ```
 
-## What's Included
+Existing unmanaged configuration is preserved under `~/.dotfiles-backups/` before links are created.
 
-### Apps (via Homebrew)
-- Zed (editor)
-- Google Chrome
-- Rectangle (window manager)
-- Ghostty (GPU-accelerated terminal)
+## Profiles
 
-### Python
-- python
-- uv (fast package manager)
-- ruff (linter & formatter)
+| Profile | Purpose |
+| --- | --- |
+| `core` | Shell, Git, agent support, data utilities, core apps, and fonts |
+| `work` | Core plus Summation cloud, Bazel, Kubernetes, database, and collaboration tooling |
+| `all` | The complete RC workstation, currently equivalent to work |
 
-### Node.js / TypeScript
-- node
-- pnpm (fast package manager)
-- typescript
+Package state lives in `Brewfile` and `Brewfile.work`. Project-specific Node, Python, Go, and infrastructure versions should live in each project's `mise.toml` rather than being globally pinned here.
 
-### CLI Tools
-- git
-- gh (GitHub CLI)
-- autojump
-- starship (prompt)
-- zoxide (smarter cd)
-- fzf (fuzzy finder)
-- eza, bat, ripgrep (modern coreutils)
+Setup installs missing packages but does not upgrade or remove existing ones. Maintenance stays deliberate.
 
-### Shell
-- Oh My Zsh with plugins:
-  - git
-  - autojump
-  - common-aliases
-  - aliases
-  - docker
-  - npm
-  - brew
+## Commands
 
-### Git Aliases
-| Alias | Command |
-|-------|---------|
-| `git ci` | commit |
-| `git co` | checkout |
-| `git br` | branch |
-| `git st` | status |
-| `git df` | diff |
-| `git lg` | log --oneline --graph |
-| `git cm "msg"` | commit -m |
-| `git ca` | commit --amend |
-
-## Adding New Apps
-
-Edit `Brewfile` and run:
 ```bash
-brew bundle --file=~/dotfiles/Brewfile
+./setup.sh plan core
+./setup.sh apply work
+./setup.sh doctor all
+./macos/defaults.sh plan
+./setup.sh macos
+./setup.sh learn
 ```
 
-Find cask names with `brew search --cask <app>`.
+The macOS preferences are intentionally separate because keyboard, Finder, and Dock behavior should remain an explicit choice.
 
-## Files
+`learn` opens a self-contained guided tour covering the mental model, package profiles, Davit container workflow, secrets, recovery, and the first-week checklist. Progress is saved only in the browser's local storage.
 
-| File | Description |
-|------|-------------|
-| `setup.sh` | Bootstrap script for new machines |
-| `Brewfile` | Homebrew packages and apps |
-| `.zshrc` | Zsh configuration |
-| `.gitconfig` | Git aliases and user config |
-| `config/zed/settings.json` | Zed editor settings |
+## Managed configuration
+
+| Repository file | Destination |
+| --- | --- |
+| `.zshenv` | `~/.zshenv` |
+| `.zshrc` | `~/.zshrc` |
+| `.gitconfig` | `~/.gitconfig` |
+| `config/git/ignore` | `~/.config/git/ignore` |
+| `config/zed/settings.json` | `~/.config/zed/settings.json` |
+| `config/ghostty/config` | `~/.config/ghostty/config` |
+| `oh-my-zsh/themes/edvardm.zsh-theme` | `~/.oh-my-zsh/themes/edvardm.zsh-theme` |
+
+Use `~/.config/dotfiles/env.zsh` and `~/.config/dotfiles/shell.local.zsh` for untracked machine-specific configuration.
+
+## Secrets
+
+Secrets do not belong in shell startup files. `config/zsh/secrets.env.example` shows the intended 1Password reference format. Copy it outside the repo, replace the placeholders, and launch a secret-aware shell:
+
+```bash
+mkdir -p ~/.config/dotfiles
+cp config/zsh/secrets.env.example ~/.config/dotfiles/secrets.env
+chmod 600 ~/.config/dotfiles/secrets.env
+op run --env-file="$HOME/.config/dotfiles/secrets.env" -- zsh
+```
+
+The doctor flags likely plaintext credentials without printing their values.
+
+See `claude.rc/setup.md` for the recovery flow and `claude.rc/roadmap.md` for the next upgrades worth considering.
