@@ -16,6 +16,7 @@ Usage:
   ./setup.sh plan [core|work|all]
   ./setup.sh apply [core|work|all]
   ./setup.sh doctor [core|work|all]
+  ./setup.sh iterm [plan|apply|check]
   ./setup.sh macos
   ./setup.sh learn
 
@@ -90,6 +91,7 @@ $REPO_DIR/.zshrc|$HOME/.zshrc
 $REPO_DIR/.gitconfig|$HOME/.gitconfig
 $REPO_DIR/config/git/ignore|$HOME/.config/git/ignore
 $REPO_DIR/config/zed/settings.json|$HOME/.config/zed/settings.json
+$REPO_DIR/config/iterm2/rc.json|$HOME/Library/Application Support/iTerm2/DynamicProfiles/rc.json
 $REPO_DIR/config/ghostty/config|$HOME/.config/ghostty/config
 $REPO_DIR/oh-my-zsh/themes/edvardm.zsh-theme|$HOME/.oh-my-zsh/themes/edvardm.zsh-theme
 EOF
@@ -115,6 +117,7 @@ print_plan() {
 
     printf '\nExisting unmanaged files are moved to:\n  %s\n' "$BACKUP_DIR"
     printf '\nCoding-friendly macOS preferences are opt-in:\n  ./setup.sh macos\n'
+    printf '\nTracked iTerm2 application preferences are opt-in:\n  ./setup.sh iterm apply\n'
     printf '\nThe guided onboarding is available after setup:\n  ./setup.sh learn\n'
 }
 
@@ -330,6 +333,7 @@ run_doctor() {
     done < <(links)
 
     check_app "1Password"
+    check_app "iTerm"
     check_app "Ghostty"
     check_app "Zed"
     if [ "$profile" != "core" ] && davit_supported; then
@@ -380,6 +384,9 @@ case "$command_name" in
     doctor)
         validate_profile "$profile"
         run_doctor "$profile"
+        ;;
+    iterm)
+        "$REPO_DIR/config/iterm2/defaults.sh" "${2:-plan}"
         ;;
     macos)
         "$REPO_DIR/macos/defaults.sh" apply

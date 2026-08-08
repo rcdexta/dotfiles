@@ -798,6 +798,7 @@
             <h3>Commands worth remembering</h3>
             <div class="command-card"><code>./setup.sh doctor all</code><button class="copy-button" data-copy="./setup.sh doctor all">Copy</button></div>
             <div class="command-card"><code>./setup.sh plan all</code><button class="copy-button" data-copy="./setup.sh plan all">Copy</button></div>
+            <div class="command-card"><code>./setup.sh iterm check</code><button class="copy-button" data-copy="./setup.sh iterm check">Copy</button></div>
             <div class="command-card"><code>./setup.sh learn</code><button class="copy-button" data-copy="./setup.sh learn">Copy</button></div>
           </div>
           <div class="week-card">
@@ -827,7 +828,7 @@
     <h2>Keep nearby, read when needed.</h2>
     <details>
       <summary>Appendix A · Ownership map</summary>
-      <div><table class="decision-table"><thead><tr><th>Concern</th><th>Owner</th><th>Rule</th></tr></thead><tbody><tr><td>Apps and durable tools</td><td>Homebrew</td><td>Install missing state, never clean up automatically.</td></tr><tr><td>Project runtimes</td><td>Mise</td><td>Pin versions beside project code.</td></tr><tr><td>Shell and editor behavior</td><td>This repo</td><td>Symlink tracked config and surface drift.</td></tr><tr><td>Secrets and SSH keys</td><td>1Password</td><td>Inject temporarily with explicit consent.</td></tr><tr><td>Machine-only tweaks</td><td>Local extension files</td><td>Keep them untracked and non-secret.</td></tr></tbody></table></div>
+      <div><table class="decision-table"><thead><tr><th>Concern</th><th>Owner</th><th>Rule</th></tr></thead><tbody><tr><td>Apps and durable tools</td><td>Homebrew</td><td>Install missing state, never clean up automatically.</td></tr><tr><td>Project runtimes</td><td>Mise</td><td>Pin versions beside project code.</td></tr><tr><td>Shell, terminal, and editor behavior</td><td>This repo</td><td>Symlink tracked config and surface drift.</td></tr><tr><td>Secrets and SSH keys</td><td>1Password</td><td>Inject temporarily with explicit consent.</td></tr><tr><td>Machine-only tweaks</td><td>Local extension files</td><td>Keep them untracked and non-secret.</td></tr></tbody></table></div>
     </details>
     <details>
       <summary>Appendix B · Davit's compatibility boundary</summary>
@@ -859,14 +860,14 @@
   let completed = new Set(state.completed || []);
 
   const commandContent = {
-    plan: `<div class="pane-label">Contract · inspect only</div><div class="terminal"><span class="term-orange">$ ./setup.sh plan all</span>\n\n• Verify macOS and Xcode tools\n• Reconcile Brewfile and Brewfile.work\n• Preview seven managed links\n• Show the backup destination\n\n<span class="term-green">No machine state changes.</span></div>`,
+    plan: `<div class="pane-label">Contract · inspect only</div><div class="terminal"><span class="term-orange">$ ./setup.sh plan all</span>\n\n• Verify macOS and Xcode tools\n• Reconcile Brewfile and Brewfile.work\n• Preview eight managed links\n• Show the backup destination\n\n<span class="term-green">No machine state changes.</span></div>`,
     apply: `<div class="pane-label">Contract · converge safely</div><div class="terminal"><span class="term-orange">$ ./setup.sh apply all</span>\n\n✓ Install missing packages\n✓ Adopt existing Homebrew apps\n✓ Back up unmanaged configs\n✓ Create exact symlinks\n\n<span class="term-dim">No package upgrades or cleanup.</span></div>`,
     doctor: `<div class="pane-label">Contract · prove the result</div><div class="terminal"><span class="term-orange">$ ./setup.sh doctor all</span>\n\n✓ Package profiles satisfied\n✓ Managed links point to this repo\n✓ GitHub authenticated\n✓ No likely plaintext shell secrets\n✓ Repo history and files scanned\n\n<span class="term-green">0 failures · setup is healthy</span></div>`
   };
 
   const packageProfiles = {
     core: [
-      ["Shell craft", "Ghostty, Oh My Zsh, fzf, eza, bat"],
+      ["Shell craft", "iTerm2, tmux control mode, fzf-tab, suggestions, highlighting"],
       ["Source control", "Git, GitHub CLI, lazygit, rerere, gitleaks"],
       ["Runtime layer", "Mise, uv, ruff, project-owned versions"],
       ["Data tools", "DuckDB, jq, yq, Pandoc, Poppler"],

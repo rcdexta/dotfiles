@@ -47,12 +47,13 @@ Setup installs missing packages but does not upgrade or remove existing ones. Ma
 ./setup.sh plan core
 ./setup.sh apply work
 ./setup.sh doctor all
+./setup.sh iterm plan
 ./macos/defaults.sh plan
 ./setup.sh macos
 ./setup.sh learn
 ```
 
-The macOS preferences are intentionally separate because keyboard, Finder, and Dock behavior should remain an explicit choice.
+The macOS and global iTerm2 preferences are intentionally separate because application preference databases and interaction behavior should remain explicit choices. Quit iTerm2 and run `./setup.sh iterm apply` from Ghostty when ready.
 
 `learn` opens a self-contained guided tour covering the mental model, package profiles, Davit container workflow, secrets, recovery, and the first-week checklist. Progress is saved only in the browser's local storage.
 
@@ -65,6 +66,7 @@ The macOS preferences are intentionally separate because keyboard, Finder, and D
 | `.gitconfig` | `~/.gitconfig` |
 | `config/git/ignore` | `~/.config/git/ignore` |
 | `config/zed/settings.json` | `~/.config/zed/settings.json` |
+| `config/iterm2/rc.json` | `~/Library/Application Support/iTerm2/DynamicProfiles/rc.json` |
 | `config/ghostty/config` | `~/.config/ghostty/config` |
 | `oh-my-zsh/themes/edvardm.zsh-theme` | `~/.oh-my-zsh/themes/edvardm.zsh-theme` |
 
@@ -83,4 +85,4 @@ op run --env-file="$HOME/.config/dotfiles/secrets.env" -- zsh
 
 The doctor flags likely plaintext credentials without printing their values.
 
-See `claude.rc/setup.md` for the recovery flow and `claude.rc/roadmap.md` for the next upgrades worth considering.
+See `claude.rc/setup.md` for recovery, `claude.rc/iterm2.md` for the terminal operating model, and `claude.rc/roadmap.md` for the next upgrades worth considering.

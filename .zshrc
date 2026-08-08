@@ -14,6 +14,24 @@ fpath=(
 plugins=(git aliases branch)
 source "$ZSH/oh-my-zsh.sh"
 
+# Durable, deduplicated history shared across terminal sessions.
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
+HISTSIZE=200000
+SAVEHIST=200000
+setopt extended_history hist_expire_dups_first hist_fcntl_lock
+setopt hist_ignore_all_dups hist_ignore_space hist_reduce_blanks hist_save_no_dups
+setopt share_history
+
+# Predictable editing and completion. Right Option is Meta in the iTerm profile.
+bindkey -e
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+if [ -n "${HOMEBREW_PREFIX:-}" ] \
+    && [ -r "$HOMEBREW_PREFIX/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh" ]; then
+    source "$HOMEBREW_PREFIX/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
+fi
+
 # Tool activation
 if command -v mise >/dev/null 2>&1; then
     eval "$(mise activate zsh)"
@@ -64,6 +82,16 @@ alias ll='eza --long --group-directories-first --git'
 alias la='eza --long --all --group-directories-first --git'
 alias tree='eza --tree'
 
+# Use iTerm2's native windows and panes with tmux persistence.
+mux() {
+    if [ "${TERM_PROGRAM:-}" != "iTerm.app" ]; then
+        print -u2 'mux uses iTerm2 native tmux integration; open iTerm2 first'
+        return 1
+    fi
+
+    command tmux -CC new-session -A -s "${1:-main}"
+}
+
 # Summation cluster shortcuts
 alias fspods='watch kubectl get pods -n smn-agent-vm-fanatics --context sandbox-eks-v2'
 alias fppods='watch kubectl get pods -n smn-agent-vm-fanatics --context production-eks-v2'
@@ -76,3 +104,13 @@ alias sppods='watch kubectl get pods -n smn-agent-vm-shared --context production
 
 # Untracked aliases and experiments can extend the shell without creating drift.
 [ -r "$HOME/.config/dotfiles/shell.local.zsh" ] && source "$HOME/.config/dotfiles/shell.local.zsh"
+
+# Interactive feedback loads last so it can observe every ZLE widget above.
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#575653'
+    [ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] \
+        && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    [ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] \
+        && source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
